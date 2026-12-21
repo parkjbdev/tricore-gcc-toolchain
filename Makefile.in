@@ -569,7 +569,7 @@ stamps/build-iconv: $(ICONV_SRCDIR)
 	rm -rf $@ $(notdir $@)
 	mkdir $(notdir $@)
 	cd $(notdir $@) && $</configure \
-		--prefix=$(INSTALL_DIR)/deps \
+		--prefix=$(INSTALL_DIR)/deps/iconv \
 		$(CONFIGURE_HOST) \
 		--enable-static \
 		--disable-shared \
@@ -592,6 +592,7 @@ stamps/build-gdb: $(BINUTILS_SRCDIR) stamps/build-mpc stamps/build-iconv
 		--prefix=$(INSTALL_DIR)/deps \
 		$(CONFIGURE_HOST) \
 		$(GDB_HOST_FLAGS) \
+		--with-libiconv-prefix=$(INSTALL_DIR)/deps/iconv \
 		--with-gmp-include=$(INSTALL_DIR)/deps/include \
 		--with-gmp-lib=$(INSTALL_DIR)/deps/lib \
 		--with-mpc-include=$(INSTALL_DIR)/deps/include \
