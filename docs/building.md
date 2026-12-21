@@ -49,6 +49,11 @@ make -j$(sysctl -n hw.ncpu) stamps/build-gcc-stage2 stamps/build-gdb MAKEINFO=tr
 make install
 ```
 
+The prefix is compiled into the programs (as a fallback search path and in the
+`gcc -v` configure line), so pick one without personal details if the toolchain
+will be shared, e.g. `/Users/Shared/tricore-gcc-toolchain`. Paths of the source
+and build trees are mapped to `src` and `build`.
+
 `make install` copies the finished prefix to `~/.local/share/tricore-gcc-toolchain`
 (`LOCAL_PREFIX`) and links every program into `~/.local/bin` (`LOCAL_BINDIR`);
 `make uninstall` removes both. The toolchain finds its parts relative to the real
