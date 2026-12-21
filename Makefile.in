@@ -89,9 +89,11 @@ CXXFLAGS := -O2 $(CONFIGURE_DEBUG) $(PREFIX_MAP)
 
 ifeq ($(CONFIGURE_DEBUG),-g)
 	QEMU_CONFIGURE_DEBUG := --enable-debug-info
+	GCC_CHECKING := --enable-checking
 	LDFLAGS :=
 else
 	QEMU_CONFIGURE_DEBUG := --disable-debug-info
+	GCC_CHECKING := --enable-checking=release
 	LDFLAGS := -s
 endif
 
@@ -372,7 +374,7 @@ stamps/build-gcc-stage1: $(GCC_SRCDIR) stamps/build-binutils-tc
 		--enable-languages=c,c++ \
 		--enable-c99 \
 		--enable-long-long \
-		--enable-checking \
+		$(GCC_CHECKING) \
 		--enable-nls \
 		--enable-static \
 		--enable-libatomic \
@@ -443,7 +445,7 @@ stamps/build-gcc-stage2: $(GCC_SRCDIR) stamps/build-newlib
 		--enable-languages=c,c++ \
 		--enable-c99 \
 		--enable-long-long \
-		--enable-checking \
+		$(GCC_CHECKING) \
 		--enable-nls \
 		--enable-static \
 		--enable-libatomic \
@@ -491,7 +493,7 @@ stamps/build-gcc-stage2-only: $(GCC_SRCDIR) stamps/build-mpc
 		--enable-languages=c,c++ \
 		--enable-c99 \
 		--enable-long-long \
-		--enable-checking \
+		$(GCC_CHECKING) \
 		--enable-nls \
 		--enable-static \
 		--enable-libatomic \
